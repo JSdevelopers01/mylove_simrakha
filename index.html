@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simra ❤️</title>
+
+<style>
+body {
+    margin:0;
+    font-family: Arial;
+    background:black;
+    color:#00ffcc;
+    text-align:center;
+}
+
+.screen {
+    display:none;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:20px;
+}
+
+.active {
+    display:flex;
+}
+
+button {
+    padding:12px 20px;
+    margin:10px;
+    border:none;
+    border-radius:20px;
+    font-size:16px;
+}
+
+.love {
+    background: linear-gradient(to right,#ff6a88,#ff99ac);
+    color:white;
+}
+
+#no {
+    position:relative;
+}
+
+.heart {
+    position:absolute;
+    animation:float 5s linear infinite;
+}
+
+@keyframes float {
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="hack" class="screen active">
+    <h2>🔐 Unlock My Heart</h2>
+    <input id="pass" placeholder="Password" style="padding:10px;border-radius:10px;">
+    <button onclick="checkPass()">Access</button>
+    <p id="error"></p>
+</div>
+
+<div id="granted" class="screen">
+    <h2>Access Granted...</h2>
+</div>
+
+<div id="story" class="screen love">
+    <p id="typing"></p>
+</div>
+
+<div id="lines" class="screen love">
+    <p id="lineText"></p>
+</div>
+
+<div id="proposal" class="screen love">
+    <h2>Simra ❤️</h2>
+    <p>Kya tum hamesha mere saath rahogi? 💍</p>
+    <button onclick="yes()">YES ❤️</button>
+    <button id="no" onmouseover="moveNo()" onclick="moveNo()">NO 😜</button>
+</div>
+
+<div id="final" class="screen love">
+    <h1>I LOVE YOU 💖</h1>
+    <p>- Jaid</p>
+</div>
+
+<audio id="music" loop>
+<source src="your-voice.mp3">
+</audio>
+
+<script>
+function show(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function checkPass(){
+    let p=document.getElementById("pass").value.toLowerCase();
+    if(p==="simra"){
+        show("granted");
+        setTimeout(()=>show("story"),1500);
+        typing();
+    } else {
+        document.getElementById("error").innerText="Wrong 😜";
+    }
+}
+
+let text="Simra... tum meri duniya ho ❤️";
+let i=0;
+function typing(){
+    let t=document.getElementById("typing");
+    if(i<text.length){
+        t.innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(typing,40);
+    } else {
+        setTimeout(()=>show("lines"),1500);
+        showLines();
+    }
+}
+
+let lines=[
+"Tum meri smile ho 😊",
+"Tum meri happiness ho 💕",
+"Main sirf tumhe hi chaahta hoon ❤️"
+];
+let index=0;
+
+function showLines(){
+    let el=document.getElementById("lineText");
+    setInterval(()=>{
+        el.innerHTML=lines[index];
+        index=(index+1)%lines.length;
+    },2000);
+
+    setTimeout(()=>show("proposal"),8000);
+}
+
+function moveNo(){
+    let btn=document.getElementById("no");
+    let x=Math.random()*150 - 75;
+    let y=Math.random()*150 - 75;
+    btn.style.transform=`translate(${x}px,${y}px)`;
+}
+
+function yes(){
+    document.getElementById("music").play();
+    show("final");
+
+    for(let i=0;i<50;i++){
+        let h=document.createElement("div");
+        h.innerHTML="❤️";
+        h.className="heart";
+        h.style.left=Math.random()*100+"vw";
+        h.style.fontSize=(Math.random()*20+10)+"px";
+        document.body.appendChild(h);
+    }
+}
+</script>
+
+</body>
+</html>
